@@ -17,8 +17,9 @@ pnpm install --frozen-lockfile
 
 echo "[post-create] Installing Playwright browser (Chromium)..."
 if ! pnpm exec playwright install --with-deps chromium; then
-  echo "[post-create] Warning: install --with-deps failed. Falling back to browser-only install."
-  pnpm exec playwright install chromium || echo "[post-create] Warning: Playwright browser install failed. You can retry manually with: pnpm exec playwright install chromium"
+  echo "[post-create] Error: Chromium browser or system dependency installation failed." >&2
+  echo "[post-create] Fix the installation error above, then retry: pnpm exec playwright install --with-deps chromium" >&2
+  exit 1
 fi
 
 echo "[post-create] Setup complete."
